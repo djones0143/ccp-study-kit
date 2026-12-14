@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCP Study Kit</title>
+<meta name="description" content="Free, unofficial study kit for the critical care paramedic (CCP-C) exam: diagnostic pre-test, practice questions with rationales, timed exams and audio lectures. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c1121f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CCP Study Kit">
+<style>
+.kitbar{background:#7a0a13;color:#fff;font:600 15px/1 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+.kitbar .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:6px clamp(12px,4vw,32px);overflow-x:auto}
+.kitbar b{margin-right:auto;white-space:nowrap;font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:17px}
+.kitbar a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.kitbar a[aria-current=page]{background:rgba(255,255,255,.18)}
+.kitbar a:focus-visible{outline:3px solid #ffd166}
+.kitbar .in{scrollbar-width:none}
+@media(max-width:480px){.kitbar b{display:none}.kitbar .in{justify-content:space-between}.kitbar a{padding:10px 8px}}
+.kitfoot{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,32px) calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:light-dark(#5b646d,#9aa3ab)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#14181c,#eef0f2);--mute:light-dark(#5b646d,#9aa3ab);
+--line:light-dark(#e3e6e9,#2a2f35);--card:light-dark(#f5f6f7,#1b1f23);--red:#c1121f;--band:light-dark(#c1121f,#8f0d17);--warn:light-dark(#fff4d6,#3a2e0a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header.hero{background:var(--band);color:#fff} header.hero .wrap{padding-block:36px 32px}
+header.hero h1{font-size:clamp(34px,6vw,52px)} header.hero p{max-width:62ch;opacity:.92;margin:10px 0 0}
+main{padding-block:28px 20px;display:grid;gap:28px}
+.tools{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+a.tool{display:block;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none}
+a.tool:hover{border-color:var(--red)} a.tool:focus-visible{outline:3px solid #b37400;outline-offset:2px}
+a.tool h2{font-size:26px;margin-bottom:6px} a.tool p{margin:0;color:var(--mute)} a.tool .go{display:inline-block;margin-top:14px;color:var(--red);font-weight:600}
+.stat{font-weight:600;color:var(--ink)!important;margin-top:10px!important}
+.warn{background:var(--warn);border-radius:14px;padding:18px 20px} .warn h2{font-size:22px;margin-bottom:6px} .warn p{margin:6px 0}
+section h2{font-size:24px;margin-bottom:8px} ol,ul{padding-left:22px;margin:6px 0} li{margin:4px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 16px;background:var(--red);border:0;color:#fff;font-weight:600}
+.hide{display:none} .mute{color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="kitbar" aria-label="Study kit"><div class="in"><b>CCP Study Kit</b><a href="index.html" aria-current=page>Home</a><a href="exam.html">Practice exam</a><a href="audio.html">Audio lectures</a></div></nav>
+<header class="hero"><div class="wrap">
+<h1>CCP Study Kit</h1>
+<p>Free, unofficial tools to prepare for the critical care paramedic (CCP-C) certification exam. Find your weak domains with a diagnostic pre-test, drill them with rationales, sit timed exams, and listen to review lectures on the go. Works offline once installed.</p>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<a class="tool" href="exam.html"><h2>Practice exam</h2><p>110-question diagnostic pre-test scored by domain, study mode with rationales, timed exams, missed-question review and history.</p><p class="mute stat" id="st-exam"></p><span class="go">Open practice exam</span></a>
+<a class="tool" href="audio.html"><h2>Audio lectures</h2><p>Lecture-style reviews by exam domain, read aloud by your device's voice, with a transcript that follows along. Airway and cardiac so far.</p><span class="go">Open audio lectures</span></a>
+</div>
+
+<div class="warn" id="about" role="note">
+<h2>Read before you study</h2>
+<p><b>Not affiliated with IBSC.</b> This kit is an independent study aid. It is not produced, endorsed or reviewed by the International Board of Specialty Certification, and its questions are original practice items, not real exam questions.</p>
+<p><b>Check clinical content against your protocols.</b> Drug doses, energies, hemodynamic targets and the exam domain weights were written from general references and a secondary source, and may contain errors or be out of date. Follow your local protocols, medical direction and the current official candidate handbook.</p>
+<p><b>Your data stays on your device.</b> Scores and history are saved in this browser only. Nothing is uploaded. Clearing browser data erases them.</p>
+</div>
+
+<section id="install">
+<h2>Install it on your phone</h2>
+<button id="inst" class="hide">Install app</button>
+<ul>
+<li><b>iPhone or iPad:</b> open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</li>
+<li><b>Android:</b> in Chrome, tap the menu (three dots), then <b>Install app</b> or <b>Add to Home screen</b>.</li>
+<li><b>Computer:</b> in Chrome or Edge, click the install icon at the right end of the address bar.</li>
+</ul>
+<p class="mute">After the first visit everything works without a signal. Audio lectures use your device's built-in voice; on phones playback stops when the screen locks.</p>
+</section>
+
+<section>
+<h2>Share it</h2>
+<p>Send other medics this page's link. Each person's progress is stored on their own device, so nobody sees anyone else's scores.</p>
+</section>
+</main>
+<p class="kitfoot">Unofficial study aid. Not affiliated with or endorsed by IBSC. Content may contain errors: verify every drug dose and clinical target against your local protocols and current references. Your progress is stored only on this device. <a href="index.html#about" style="color:inherit">About</a></p>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+try{const a=JSON.parse(localStorage.getItem('ccpc.attempts')||'[]');if(a.length)document.getElementById('st-exam').textContent='You have '+a.length+' saved session'+(a.length>1?'s':'')+' on this device.'}catch(e){}
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst').classList.remove('hide')});
+document.getElementById('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;document.getElementById('inst').classList.add('hide')};
+</script>
+</body>
+</html>

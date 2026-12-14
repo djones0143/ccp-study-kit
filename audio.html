@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCP Study Kit: audio lectures</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c1121f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CCP Study Kit">
+<style>
+.kitbar{background:#7a0a13;color:#fff;font:600 15px/1 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+.kitbar .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:6px clamp(12px,4vw,32px);overflow-x:auto}
+.kitbar b{margin-right:auto;white-space:nowrap;font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:17px}
+.kitbar a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.kitbar a[aria-current=page]{background:rgba(255,255,255,.18)}
+.kitbar a:focus-visible{outline:3px solid #ffd166}
+.kitbar .in{scrollbar-width:none}
+@media(max-width:480px){.kitbar b{display:none}.kitbar .in{justify-content:space-between}.kitbar a{padding:10px 8px}}
+.kitfoot{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,32px) calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:light-dark(#5b646d,#9aa3ab)}
+</style>
+
+<meta name="claude:search" content="Audio review lectures for the critical care paramedic (CCP-C) exam, read aloud by the browser's text-to-speech voice. Pick a domain and chapter, then play, pause, skip by sentence and change speed while the transcript follows along. Red header band with a large now-playing card and chapter list, like a podcast player for board review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14181c,#eef0f2);--mute:light-dark(#5b646d,#9aa3ab);
+--line:light-dark(#e3e6e9,#2a2f35);--card:light-dark(#f5f6f7,#1b1f23);
+--red:#c1121f;--band:light-dark(#c1121f,#8f0d17);--hl:light-dark(#fff1c2,#4a3a0a);--dose:light-dark(#b37400,#e2a336);--good:light-dark(#0b7a75,#2fb7ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:6px 0 0;opacity:.9;max-width:62ch}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#tabs button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+#tabs button[aria-pressed=true]{background:#fff;color:#8f0d17;border-color:#fff}
+#tabs button:disabled{opacity:.55;cursor:default}
+button,select{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--dose);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+#now{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px)}
+#now small{color:var(--mute);font-weight:600}
+#ctitle{font-size:clamp(26px,4vw,38px);margin:6px 0 16px}
+#line{font-size:clamp(20px,2.6vw,26px);line-height:1.35;min-height:5.4em;margin:0 0 18px}
+#line.think{color:var(--mute);font-style:italic}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
+.ctrls{display:flex;gap:10px;justify-content:center;align-items:center;margin:20px 0 8px;flex-wrap:wrap}
+.ctrls button{width:56px;height:56px;padding:0;display:grid;place-items:center;border-radius:50%}
+#play{width:80px;height:80px;background:var(--red);color:#fff;border:0}
+.ctrls svg{width:26px;height:26px;fill:currentColor}
+#play svg{width:34px;height:34px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.opts label{font-size:14px;color:var(--mute);font-weight:600;display:grid;gap:4px}
+.opts select{width:100%}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:500;margin-top:10px}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+#warn{font-size:14px;color:var(--mute);margin:14px 0 0}
+#chaps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#chaps button{width:100%;text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;font-weight:500;min-height:56px}
+#chaps button[aria-current=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+#chaps b{font-family:"Barlow Semi Condensed";font-size:20px;color:var(--mute)}
+#chaps .done b{color:var(--good)}
+#chaps span:last-child{color:var(--mute);font-size:14px}
+h2{font-size:28px}
+#tx{max-width:70ch}
+#tx p{margin:0 0 14px}
+#tx s{text-decoration:none;cursor:pointer;border-radius:4px}
+#tx s:hover{background:var(--line)}
+#tx s.on{background:var(--hl)}
+#tx em{font-style:normal;color:var(--dose);font-weight:600;border-bottom:1px dotted currentColor}
+#tx .pz{color:var(--mute);font-style:italic}
+.note{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.note p{max-width:75ch;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="kitbar" aria-label="Study kit"><div class="in"><b>CCP Study Kit</b><a href="index.html">Home</a><a href="exam.html">Practice exam</a><a href="audio.html" aria-current=page>Audio lectures</a></div></nav>
+
+<header class="band"><div class="wrap">
+<h1>CCP-C audio lectures</h1>
+<p>Lecture-style reviews by exam domain, read aloud. Two sample domains so far: the two heaviest on the exam.</p>
+<div id="tabs" role="group" aria-label="Exam domain"></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<section id="now" aria-live="off">
+<small id="cnum"></small>
+<h2 id="ctitle"></h2>
+<p id="line"></p>
+<div class="bar"><i id="prog"></i></div>
+<div class="meta"><span id="pos"></span><span id="left"></span></div>
+<div class="ctrls">
+<button id="prevC" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button id="back" aria-label="Back one sentence"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="pi" d="M8 5v14l11-7z"/></svg></button>
+<button id="fwd" aria-label="Forward one sentence"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg></button>
+<button id="nextC" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+</div>
+<div class="opts">
+<label for="rate">Speed <span id="rv">1.0×</span><input type="range" id="rate" min="0.7" max="1.6" step="0.05" value="1"></label>
+<label for="voice">Voice<select id="voice"></select></label>
+</div>
+<label class="chk"><input type="checkbox" id="auto" checked> Keep playing into the next chapter</label>
+<label class="chk"><input type="checkbox" id="think" checked> Pause a few seconds at "think" points</label>
+<p id="warn">Uses your device's built-in voice. Keep this page open and the screen on while listening: most phones stop the voice when the screen locks.</p>
+</section>
+<aside>
+<h2 id="dname"></h2>
+<ol id="chaps"></ol>
+</aside>
+</div></main>
+
+<section class="band"><div class="wrap">
+<h2>Transcript</h2>
+<p style="color:var(--mute);margin:6px 0 18px">Tap any sentence to jump there. <em style="font-style:normal;color:var(--dose);font-weight:600">Underlined amber</em> numbers are doses and targets from general references: check each against your protocols.</p>
+<div id="tx"></div>
+</div></section>
+
+<footer class="band note"><div class="wrap">
+<p>Study aid, not a protocol. Drug doses, energies and hemodynamic targets were written from general references and have not been checked against your service's protocols or the current IBSC handbook.</p>
+</div></footer>
+
+<script src="lectures.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=window.speechSynthesis;
+const L=window.LECTURES||[],P=window.PLANNED||[];
+const KEY='ccpc-audio-v1';
+let st={dom:L[0]?.id,pos:{},done:{},rate:1,voice:'',auto:true,think:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// split chapter text into items: {t:spoken, h:html, para, pause}
+function parse(text){
+  const out=[];let para=0;
+  text.trim().split(/\n\s*\n/).forEach(p=>{
+    p=p.trim();
+    if(p==='(pause)'){out.push({pause:1,para:para++,t:'',h:''});return}
+    let cur='';
+    for(let i=0;i<p.length;i++){
+      cur+=p[i];
+      if('.!?'.includes(p[i])&&(i===p.length-1||/\s/.test(p[i+1]))&&!/\[\[[^\]]*$/.test(cur)){out.push(mk(cur,para));cur=''}
+    }
+    if(cur.trim())out.push(mk(cur,para));
+    para++;
+  });
+  return out;
+}
+function mk(s,para){s=s.trim();return{para,t:s.replace(/\[\[|\]\]/g,''),h:esc(s).replace(/\[\[(.*?)\]\]/g,'<em>$1</em>')}}
+L.forEach(d=>d.chapters.forEach(c=>{c.items=parse(c.text);c.words=c.items.reduce((n,x)=>n+(x.t?x.t.split(/\s+/).length:0),0)}));
+
+let dom,ci=0,si=0,playing=false,timer=null,token=0,voices=[];
+const mins=w=>Math.max(1,Math.round(w/150/st.rate));
+
+function tabs(){
+  $('tabs').innerHTML=L.map(d=>`<button data-d="${d.id}" aria-pressed="${d.id===st.dom}">${esc(d.name)}</button>`).join('')+
+   P.map(([n])=>`<button disabled title="Not written yet">${esc(n)}</button>`).join('');
+}
+function loadDom(id){
+  stop();dom=L.find(d=>d.id===id)||L[0];st.dom=dom.id;
+  const p=st.pos[dom.id]||[0,0];ci=Math.min(p[0],dom.chapters.length-1);si=Math.min(p[1],dom.chapters[ci].items.length-1);
+  tabs();renderDom();renderChap();save();
+}
+function renderDom(){
+  const tot=dom.chapters.reduce((n,c)=>n+c.words,0);
+  $('dname').textContent=`${dom.name} · about ${mins(tot)} min`;
+  const dn=st.done[dom.id]||[];
+  $('chaps').innerHTML=dom.chapters.map((c,i)=>`<li><button data-c="${i}" class="${dn.includes(i)?'done':''}" aria-current="${i===ci}"><b>${dn.includes(i)?'✓':i+1}</b><span>${esc(c.title)}</span><span>${mins(c.words)} min</span></button></li>`).join('');
+}
+function renderChap(){
+  const c=dom.chapters[ci];
+  $('cnum').textContent=`${dom.name} · chapter ${ci+1} of ${dom.chapters.length}`;
+  $('ctitle').textContent=c.title;
+  let html='',lastP=-1;
+  c.items.forEach((x,i)=>{
+    if(x.para!==lastP){if(lastP>-1)html+='</p>';html+='<p>';lastP=x.para}
+    html+=x.pause?`<span class="pz">Pause and think.</span>`:`<s data-i="${i}">${x.h}</s> `;
+  });
+  $('tx').innerHTML=html+'</p>';
+  [...$('chaps').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current',+b.dataset.c===ci));
+  show();
+}
+function show(){
+  const c=dom.chapters[ci],x=c.items[si];
+  $('line').className=x.pause?'think':'';
+  $('line').innerHTML=x.pause?'Pause and think. Try to answer before the lecture does.':x.h;
+  $('prog').style.width=(si/Math.max(1,c.items.length-1)*100)+'%';
+  const rest=c.items.slice(si).reduce((n,y)=>n+(y.t?y.t.split(/\s+/).length:0),0);
+  $('pos').textContent=`Sentence ${si+1} of ${c.items.length}`;
+  $('left').textContent=`about ${mins(rest)} min left`;
+  $('tx').querySelectorAll('s.on').forEach(e=>e.classList.remove('on'));
+  const el=$('tx').querySelector(`s[data-i="${si}"]`);if(el)el.classList.add('on');
+  st.pos[dom.id]=[ci,si];save();
+}
+function setPlay(on){
+  playing=on;$('pi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');
+  $('play').setAttribute('aria-label',on?'Pause':'Play');
+  if(on)lock();else unlock();
+}
+function stop(){token++;clearTimeout(timer);if(S)S.cancel();setPlay(false)}
+function speak(){
+  const my=++token;clearTimeout(timer);if(S)S.cancel();
+  const c=dom.chapters[ci],x=c.items[si];show();
+  if(x.pause){timer=setTimeout(()=>my===token&&adv(),st.think?3500:200);return}
+  if(!S){$('line').textContent='This browser has no speech voice. Try Chrome or Safari.';setPlay(false);return}
+  const u=new SpeechSynthesisUtterance(x.t);
+  const v=voices.find(v=>v.voiceURI===st.voice);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+  u.rate=st.rate;
+  u.onend=()=>{if(my===token)timer=setTimeout(()=>my===token&&adv(),x.t.endsWith('?')?700:250)};
+  u.onerror=e=>{if(my===token&&e.error!=='interrupted'&&e.error!=='canceled')adv()};
+  S.speak(u);
+}
+function adv(){
+  const c=dom.chapters[ci];
+  if(si<c.items.length-1){si++;speak();return}
+  const dn=st.done[dom.id]=st.done[dom.id]||[];if(!dn.includes(ci))dn.push(ci);
+  if(ci<dom.chapters.length-1){ci++;si=0;renderDom();renderChap();if(st.auto)speak();else stop()}
+  else{si=0;renderDom();show();stop();$('line').textContent='End of this domain. Nice work. Head to the practice app for a block of questions.'}
+  save();
+}
+function go(c,s){const was=playing;ci=c;si=s;renderChap();if(was)speak()}
+
+function loadVoices(){
+  if(!S)return;
+  voices=S.getVoices().filter(v=>/^en/i.test(v.lang));
+  const score=v=>(/natural|premium|enhanced|neural|online/i.test(v.name)?4:0)+(/en[-_]US/i.test(v.lang)?2:0)+(/google|samantha|aria|jenny|guy|ava|evan/i.test(v.name)?1:0);
+  voices.sort((a,b)=>score(b)-score(a));
+  if(!voices.find(v=>v.voiceURI===st.voice)&&voices[0])st.voice=voices[0].voiceURI;
+  $('voice').innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===st.voice?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Default voice</option>';
+}
+let wl=null;
+async function lock(){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
+function unlock(){try{wl?.release();wl=null}catch(e){}}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)loadDom(b.dataset.d)});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)go(+b.dataset.c,0)});
+$('tx').addEventListener('click',e=>{const s=e.target.closest('s[data-i]');if(s){si=+s.dataset.i;if(playing)speak();else show()}});
+$('play').onclick=()=>{if(playing)stop();else{setPlay(true);speak()}};
+$('back').onclick=()=>{if(si>0)si--;else if(ci>0){ci--;si=dom.chapters[ci].items.length-1;renderChap()}playing?speak():show()};
+$('fwd').onclick=()=>{const c=dom.chapters[ci];if(si<c.items.length-1){si++;playing?speak():show()}};
+$('prevC').onclick=()=>go(si>2||ci===0?ci:ci-1,0);
+$('nextC').onclick=()=>{if(ci<dom.chapters.length-1)go(ci+1,0)};
+$('rate').value=st.rate;$('rv').textContent=(+st.rate).toFixed(2).replace(/0$/,'')+'×';
+$('rate').oninput=e=>{st.rate=+e.target.value;$('rv').textContent=st.rate.toFixed(2).replace(/0$/,'')+'×';save();renderDom();show()};
+$('rate').onchange=()=>{if(playing)speak()};
+$('voice').onchange=e=>{st.voice=e.target.value;save();if(playing)speak()};
+$('auto').checked=st.auto;$('auto').onchange=e=>{st.auto=e.target.checked;save()};
+$('think').checked=st.think;$('think').onchange=e=>{st.think=e.target.checked;save()};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.key==='ArrowLeft')$('back').click();if(e.key==='ArrowRight')$('fwd').click()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&playing)lock()});
+
+if(S){loadVoices();S.onvoiceschanged=loadVoices}
+if(L.length)loadDom(st.dom);
+}
+</script>
+<p class="kitfoot">Unofficial study aid. Not affiliated with or endorsed by IBSC. Content may contain errors: verify every drug dose and clinical target against your local protocols and current references. Your progress is stored only on this device. <a href="index.html#about" style="color:inherit">About</a></p>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCP Study Kit: practice exam</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c1121f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CCP Study Kit">
+<style>
+.kitbar{background:#7a0a13;color:#fff;font:600 15px/1 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+.kitbar .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:6px clamp(12px,4vw,32px);overflow-x:auto}
+.kitbar b{margin-right:auto;white-space:nowrap;font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:17px}
+.kitbar a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.kitbar a[aria-current=page]{background:rgba(255,255,255,.18)}
+.kitbar a:focus-visible{outline:3px solid #ffd166}
+.kitbar .in{scrollbar-width:none}
+@media(max-width:480px){.kitbar b{display:none}.kitbar .in{justify-content:space-between}.kitbar a{padding:10px 8px}}
+.kitfoot{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,32px) calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:light-dark(#5b646d,#9aa3ab)}
+</style>
+
+<meta name="claude:search" content="A practice exam app for the critical care paramedic (CCP-C) certification. Take a diagnostic pre-test, study by domain with rationales, or sit a timed blueprint-weighted exam, then see scores by domain. Red header band with domain score bars and a question card with lettered answer buttons, like a board-review question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14181c,#eef0f2);--mute:light-dark(#5b646d,#9aa3ab);
+--line:light-dark(#e3e6e9,#2a2f35);--card:light-dark(#f5f6f7,#1b1f23);
+--red:#c1121f;--redd:light-dark(#9d0e19,#e5484d);--band:light-dark(#c1121f,#8f0d17);
+--good:light-dark(#0b7a75,#2fb7ae);--mid:light-dark(#b37400,#e2a336);--bad:light-dark(#c1121f,#ff5b62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:26px;margin-bottom:12px}h3{font-size:20px}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 16px}
+button:focus-visible,select:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--mid);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:default}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header.band{background:var(--band);color:#fff}
+header.band .wrap{padding-block:28px 24px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+@media(max-width:760px){header.band .wrap{grid-template-columns:minmax(0,1fr)}}
+.sub{opacity:.9;max-width:60ch;margin:10px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px}
+.fig b{display:block;font:700 40px/1 "Barlow Semi Condensed",sans-serif}
+.fig span{font-size:14px;opacity:.9}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+nav.top button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+nav.top button[aria-current=true]{background:#fff;color:var(--red);font-weight:600}
+main{padding-block:28px 60px}
+section{margin-bottom:36px}
+.grid2{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center}
+.bar .lab{font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.bar .lab small{color:var(--mute);font-size:13px;white-space:nowrap}
+.track{grid-column:1;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px}
+.bar .pct{grid-row:1/span 2;grid-column:2;text-align:right;font:700 20px "Barlow Semi Condensed",sans-serif}
+.k-good{color:var(--good)}.k-mid{color:var(--mid)}.k-bad{color:var(--bad)}.k-none{color:var(--mute)}
+.f-good{background:var(--good)}.f-mid{background:var(--mid)}.f-bad{background:var(--bad)}
+.legend{font-size:13px;color:var(--mute);margin-top:12px}
+.modes{display:grid;gap:14px}
+.mode{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.mode.lead{border:2px solid var(--red)}
+.mode p{margin:6px 0 12px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;cursor:pointer;background:var(--card)}
+.chip input{width:18px;height:18px;accent-color:var(--red)}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.timer{font:700 28px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.prog{height:6px;background:var(--card);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.dom{font-size:14px;color:var(--redd);font-weight:600}
+.stem{font-size:19px;line-height:1.5;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:56px}
+.opt .L{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-weight:600}
+.opt.sel{border-color:var(--ink)}.opt.sel .L{background:var(--ink);color:var(--bg)}
+.opt.right{border-color:var(--good)}.opt.right .L{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{border-color:var(--bad)}.opt.wrong .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.why{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--card);border-left:5px solid var(--good)}
+.why.no{border-left-color:var(--bad)}
+.why b{display:block;margin-bottom:4px}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:22px;max-width:820px}
+.grid button{min-height:40px;padding:0;font-size:14px}
+.grid .a{background:light-dark(#dfe3e6,#30363c)}
+.grid .cur{outline:2px solid var(--red)}
+.grid .fl{box-shadow:inset 0 -4px 0 var(--mid)}
+.flag[aria-pressed=true]{background:var(--mid);border-color:var(--mid);color:#fff}
+/* results */
+.score{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;margin-bottom:24px}
+.score .big{font:700 clamp(56px,10vw,88px)/1 "Barlow Semi Condensed",sans-serif}
+table{border-collapse:collapse;width:100%}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+.rev{border-top:1px solid var(--line);padding:16px 0}
+.rev .stem{font-size:17px;margin:4px 0 8px}
+.rev p{margin:4px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600;color:#fff}
+.hist td:last-child{text-align:right}
+.note{font-size:13px;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:22px;max-width:420px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.hide{display:none!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="kitbar" aria-label="Study kit"><div class="in"><b>CCP Study Kit</b><a href="index.html">Home</a><a href="exam.html" aria-current=page>Practice exam</a><a href="audio.html">Audio lectures</a></div></nav>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>CCP-C practice exam</h1>
+      <p class="sub">Original practice questions organized by the published CCP-C content outline. Start with the pre-test to find your weak domains, then study them with rationales and finish with timed exams.</p>
+      <nav class="top" id="nav">
+        <button data-v="home" aria-current="true">Dashboard</button>
+        <button data-v="history">History</button>
+      </nav>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="v-home">
+    <div class="grid2">
+      <section>
+        <h2>Your score by domain</h2>
+        <div class="bars" id="bars"></div>
+        <p class="legend">Bands: <b class="k-bad">weak</b> under 60%, <b class="k-mid">borderline</b> 60 to 74%, <b class="k-good">strong</b> 75% and up. Bars use every question you have answered in any mode. The weight beside each domain is its share of the scored exam.</p>
+      </section>
+      <section class="modes">
+        <div class="mode lead">
+          <h3>Diagnostic pre-test</h3>
+          <p>110 questions weighted like the exam blueprint. Untimed, with no answers shown until the end. Your results show which domains to study first.</p>
+          <div class="row"><button class="pri" id="go-pre">Start pre-test</button></div>
+        </div>
+        <div class="mode">
+          <h3>Study mode</h3>
+          <p>Pick domains. See the answer and rationale after each question.</p>
+          <div class="chips" id="study-doms"></div>
+          <div class="row">
+            <label>Questions <select id="study-n"><option>10</option><option selected>20</option><option>40</option><option value="0">All in these domains</option></select></label>
+            <label class="chip"><input type="checkbox" id="study-unseen"> Unseen or missed first</label>
+          </div>
+          <div class="row" style="margin-top:12px"><button class="pri" id="go-study">Start studying</button><button id="go-weak">Study my weak domains</button></div>
+        </div>
+        <div class="mode">
+          <h3>Timed exam</h3>
+          <p>Exam pace: 150 minutes for 135 questions, about 67 seconds each. Answers and rationales come at the end.</p>
+          <div class="row">
+            <label>Exam <select id="exam-kind"></select></label>
+          </div>
+          <div class="row" style="margin-top:12px"><button class="pri" id="go-exam">Start timed exam</button></div>
+          <p class="note" id="bank-note" style="margin-top:10px"></p>
+        </div>
+        <div class="mode">
+          <h3>Missed questions</h3>
+          <p>Retry every question you most recently answered wrong, with rationales.</p>
+          <div class="row"><button id="go-missed">Review missed</button><span class="note" id="missed-n"></span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="v-quiz" class="hide">
+    <div class="qtop">
+      <div><h2 id="q-title" style="margin:0"></h2><span class="note" id="q-count"></span></div>
+      <div class="row"><span class="timer" id="timer"></span><button class="ghost" id="q-quit">Save and exit</button></div>
+    </div>
+    <div class="prog"><i id="q-prog"></i></div>
+    <div class="qcard">
+      <div class="dom" id="q-dom"></div>
+      <p class="stem" id="q-stem"></p>
+      <div class="opts" id="q-opts"></div>
+      <div id="q-why"></div>
+      <div class="qnav">
+        <div class="row"><button id="q-prev">Previous</button><button class="flag" id="q-flag" aria-pressed="false">Flag</button></div>
+        <div class="row"><button class="pri" id="q-next">Next</button><button id="q-submit">Submit</button></div>
+      </div>
+    </div>
+    <div class="grid" id="q-grid"></div>
+    <p class="note" style="margin-top:14px">Keys: 1 to 4 or A to D to answer, arrow keys to move, F to flag.</p>
+  </div>
+
+  <div id="v-results" class="hide"></div>
+
+  <div id="v-history" class="hide">
+    <h2>History</h2>
+    <div id="hist"></div>
+    <p class="note" style="margin-top:16px" id="sync-note"></p>
+  </div>
+</main>
+
+<dialog id="dlg"><p id="dlg-t" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button id="dlg-no">Keep going</button><button class="pri" id="dlg-yes">Submit</button></div></dialog>
+
+<script src="questions.js"></script>
+<script>
+{
+const D = window.DOMAINS, QB = window.QB, byId = Object.fromEntries(QB.map(q=>[q.id,q]));
+const PRE = {TS:7,AW:14,GM:11,CA:13,NE:10,RE:11,TX:5,TR:12,OB:8,PE:9,SP:5,PR:5};
+const PACE = 150*60/135;
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dn = k=>D.find(d=>d.k===k).n;
+const band = p=>p==null?'none':p>=75?'good':p>=60?'mid':'bad';
+const bandName = {good:'Strong',mid:'Borderline',bad:'Weak',none:'Not yet tested'};
+const LS = {get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let attempts = LS.get('ccpc.attempts',[]);
+let S = LS.get('ccpc.session',null);
+let db=null, uid=null, timerId=null;
+
+/* ---------- stats ---------- */
+function qStats(){ // latest result per question, plus totals per domain
+  const last={}, dom={};
+  D.forEach(d=>dom[d.k]={c:0,n:0});
+  attempts.slice().sort((a,b)=>a.t-b.t).forEach(at=>{
+    for(const [id,r] of Object.entries(at.res||{})){ if(!byId[id])continue; last[id]=r; const d=dom[byId[id].d]; d.n++; d.c+=r }
+  });
+  return {last,dom};
+}
+function pick(ids,n){return shuffle(ids).slice(0,n)}
+function blueprint(n,pool){ // allocate n items over domains by weight, capped by availability
+  const avail={}; D.forEach(d=>avail[d.k]=pool.filter(q=>q.d===d.k).map(q=>q.id));
+  const alloc={}; let left=n;
+  const raw=D.map(d=>({k:d.k,x:n*d.w/100}));
+  raw.forEach(r=>{alloc[r.k]=Math.min(Math.floor(r.x),avail[r.k].length);left-=alloc[r.k]});
+  raw.sort((a,b)=>(b.x%1)-(a.x%1));
+  while(left>0){let moved=false;for(const r of raw){if(left>0&&alloc[r.k]<avail[r.k].length){alloc[r.k]++;left--;moved=true}}if(!moved)break}
+  return shuffle(D.flatMap(d=>pick(avail[d.k],alloc[d.k])));
+}
+
+/* ---------- sessions ---------- */
+function start(mode,title,ids,opts={}){
+  if(!ids.length){return}
+  S={mode,title,ids,ord:Object.fromEntries(ids.map(id=>[id,shuffle([0,1,2,3])])),ans:{},flags:[],cur:0,
+     feedback:mode==='study',limit:opts.timed?Math.round(ids.length*PACE):0,used:0,t0:Date.now()};
+  save(); show('quiz'); renderQ(); tick();
+}
+function save(){LS.set('ccpc.session',S)}
+function elapsed(){return S.used+(S.t0?(Date.now()-S.t0)/1000:0)}
+function tick(){
+  clearInterval(timerId);
+  const el=$('#timer');
+  if(!S||!S.limit){el.textContent='';return}
+  const f=()=>{const left=Math.max(0,S.limit-elapsed());const m=Math.floor(left/60),s=Math.floor(left%60);
+    el.textContent=m+':'+String(s).padStart(2,'0');el.classList.toggle('low',left<300);
+    if(left<=0){clearInterval(timerId);finish()}};
+  f(); timerId=setInterval(f,1000);
+}
+function renderQ(){
+  const id=S.ids[S.cur], q=byId[id], ord=S.ord[id], chosen=S.ans[id];
+  const reveal=S.feedback&&chosen!=null;
+  $('#q-title').textContent=S.title;
+  const answered=Object.keys(S.ans).length;
+  $('#q-count').textContent=`Question ${S.cur+1} of ${S.ids.length} · ${answered} answered`;
+  $('#q-prog').style.width=(answered/S.ids.length*100)+'%';
+  $('#q-dom').textContent=dn(q.d);
+  $('#q-stem').textContent=q.q;
+  $('#q-opts').innerHTML=ord.map((oi,pos)=>{
+    let c='opt';
+    if(reveal){ if(oi===q.a)c+=' right'; else if(oi===chosen)c+=' wrong' }
+    else if(oi===chosen)c+=' sel';
+    return `<button class="${c}" data-o="${oi}" ${reveal?'disabled':''} aria-pressed="${oi===chosen}"><span class="L">${'ABCD'[pos]}</span><span>${esc(q.o[oi])}</span></button>`}).join('');
+  const ok=chosen===q.a;
+  $('#q-why').innerHTML=reveal?`<div class="why ${ok?'':'no'}"><b class="${ok?'k-good':'k-bad'}">${ok?'Correct':'Not quite. The answer is '+'ABCD'[ord.indexOf(q.a)]+'.'}</b>${esc(q.r)}</div>`:'';
+  $('#q-prev').disabled=S.cur===0;
+  const last=S.cur===S.ids.length-1;
+  $('#q-next').classList.toggle('hide',last);
+  $('#q-submit').classList.toggle('pri',last);
+  $('#q-submit').textContent=S.mode==='study'?'Finish':'Submit';
+  const fl=S.flags.includes(id); $('#q-flag').setAttribute('aria-pressed',fl); $('#q-flag').textContent=fl?'Flagged':'Flag';
+  $('#q-flag').classList.toggle('hide',S.feedback);
+  $('#q-grid').innerHTML=S.feedback?'':S.ids.map((x,i)=>`<button data-i="${i}" class="${S.ans[x]!=null?'a':''} ${i===S.cur?'cur':''} ${S.flags.includes(x)?'fl':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+}
+function choose(oi){
+  const id=S.ids[S.cur];
+  if(S.feedback&&S.ans[id]!=null)return;
+  S.ans[id]=oi; save(); renderQ();
+}
+function go(i){if(i<0||i>=S.ids.length)return;S.cur=i;save();renderQ();window.scrollTo({top:0})}
+function askSubmit(){
+  if(S.mode==='study'){finish();return}
+  const un=S.ids.length-Object.keys(S.ans).length, fl=S.flags.length;
+  $('#dlg-t').textContent=(un?`${un} question${un>1?'s are':' is'} unanswered and will be scored as wrong. `:'All questions answered. ')+(fl?`${fl} flagged. `:'')+'Submit now?';
+  $('#dlg').showModal();
+}
+function finish(){
+  clearInterval(timerId);
+  const res={}, by={};
+  D.forEach(d=>by[d.k]=[0,0]);
+  const counted=S.mode==='study'?S.ids.filter(id=>S.ans[id]!=null):S.ids;
+  counted.forEach(id=>{const r=S.ans[id]===byId[id].a?1:0;res[id]=r;by[byId[id].d][0]+=r;by[byId[id].d][1]++});
+  const correct=Object.values(res).reduce((a,b)=>a+b,0);
+  const at={id:'a'+Date.now().toString(36),t:Date.now(),mode:S.mode,title:S.title,n:counted.length,correct,by,res,
+    ans:S.ans,ord:S.ord,secs:Math.round(elapsed()),limit:S.limit};
+  if(at.n){attempts.push(at);LS.set('ccpc.attempts',attempts);sync(at)}
+  S=null;LS.set('ccpc.session',null);
+  if(!at.n){show('home');return}
+  showResults(at);
+}
+function showResults(at,fromHist){
+  const p=Math.round(at.correct/at.n*100);
+  const rows=D.filter(d=>at.by[d.k]&&at.by[d.k][1]).map(d=>{const [c,n]=at.by[d.k];const pp=Math.round(c/n*100);const b=band(pp);
+    return {d,c,n,pp,b}});
+  const weak=rows.filter(r=>r.b!=='good').sort((a,b)=>a.pp-b.pp);
+  const mm=Math.floor(at.secs/60);
+  $('#v-results').innerHTML=`
+   <section>
+    <p class="note">${esc(at.title)} · ${new Date(at.t).toLocaleString()}</p>
+    <div class="score"><div><span class="big ${'k-'+band(p)}">${p}%</span></div>
+      <div><b>${at.correct} of ${at.n} correct</b><br><span class="note">${mm} min${at.limit?` of ${Math.round(at.limit/60)} allowed`:''}</span>
+      ${at.mode!=='study'?`<br><span class="note">Unofficial reference: the reported passing standard is about 62% (68 of 110 scored items).</span>`:''}</div></div>
+    ${weak.length?`<p><b>Study first:</b> ${weak.slice(0,4).map(r=>esc(r.d.n)+` (${r.pp}%)`).join(', ')}.</p>
+      <div class="row"><button class="pri" id="r-weak">Study these domains</button><button id="r-home">Dashboard</button></div>`
+      :`<div class="row"><button class="pri" id="r-home">Dashboard</button></div>`}
+   </section>
+   <section><h2>By domain</h2>
+    <table class="stack"><thead><tr><th>Domain</th><th>Score</th><th>Percent</th><th>Band</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td>${esc(r.d.n)}</td><td>${r.c} / ${r.n}</td><td>${r.pp}%</td><td><span class="tag f-${r.b}">${bandName[r.b]}</span></td></tr>`).join('')}
+    </tbody></table></section>
+   <section><div class="row" style="justify-content:space-between"><h2 style="margin:0">Review</h2>
+     <label class="chip"><input type="checkbox" id="r-only" checked> Missed only</label></div>
+     <div id="r-list"></div></section>`;
+  const list=()=>{const only=$('#r-only').checked;
+    $('#r-list').innerHTML=Object.keys(at.res).filter(id=>!only||!at.res[id]).map(id=>{const q=byId[id];if(!q)return'';
+      const ord=at.ord?.[id]||[0,1,2,3], ch=at.ans?.[id], L=i=>'ABCD'[ord.indexOf(i)];
+      return `<div class="rev"><span class="dom">${esc(dn(q.d))}</span><p class="stem">${esc(q.q)}</p>
+       <p><b class="k-good">Answer ${L(q.a)}:</b> ${esc(q.o[q.a])}</p>
+       ${ch!==q.a?`<p><b class="k-bad">${ch==null?'Not answered':'You chose '+L(ch)+':'}</b> ${ch==null?'':esc(q.o[ch])}</p>`:''}
+       <p class="note" style="font-size:15px">${esc(q.r)}</p></div>`}).join('')||'<p class="note">Nothing missed.</p>'};
+  list(); $('#r-only').onchange=list;
+  $('#r-home').onclick=()=>show('home');
+  if($('#r-weak'))$('#r-weak').onclick=()=>startStudy(weak.map(r=>r.d.k),20);
+  show('results');
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  const {last,dom}=qStats();
+  const seen=Object.keys(last).length, tot=D.reduce((a,d)=>a+dom[d.k].n,0), cor=D.reduce((a,d)=>a+dom[d.k].c,0);
+  const pre=attempts.filter(a=>a.mode==='pre').at(-1);
+  $('#figs').innerHTML=`<div class="fig"><b>${tot?Math.round(cor/tot*100)+'%':'–'}</b><span>overall accuracy</span></div>
+    <div class="fig"><b>${seen}/${QB.length}</b><span>questions seen</span></div>
+    <div class="fig"><b>${pre?Math.round(pre.correct/pre.n*100)+'%':'Not taken'}</b><span>pre-test</span></div>`;
+  $('#bars').innerHTML=D.map(d=>{const {c,n}=dom[d.k];const p=n?Math.round(c/n*100):null;const b=band(p);
+    return `<div class="bar"><div class="lab"><span>${esc(d.n)}</span><small>${d.w}% of exam · ${n?c+'/'+n:'none yet'}</small></div>
+      <div class="track"><i class="f-${b}" style="width:${p??0}%"></i></div><div class="pct k-${b}">${p==null?'–':p+'%'}</div></div>`}).join('');
+  const missed=Object.entries(last).filter(([,r])=>!r).length;
+  $('#missed-n').textContent=missed?missed+' to review':'None yet';
+  $('#go-missed').disabled=!missed;
+  $('#go-weak').disabled=!tot;
+  $('#go-pre').textContent=pre?'Retake pre-test':'Start pre-test';
+}
+function weakDomains(){
+  const {dom}=qStats();
+  const r=D.map(d=>({k:d.k,p:dom[d.k].n?dom[d.k].c/dom[d.k].n*100:-1})).filter(x=>x.p<75).sort((a,b)=>a.p-b.p);
+  return (r.length?r:D.map(d=>({k:d.k}))).slice(0,4).map(x=>x.k);
+}
+function startStudy(keys,n){
+  const {last}=qStats();
+  let pool=QB.filter(q=>keys.includes(q.d)).map(q=>q.id);
+  let ids=shuffle(pool);
+  if($('#study-unseen').checked||n==='weak') ids.sort((a,b)=>(last[a]??-1)-(last[b]??-1));
+  if(n>0) ids=ids.slice(0,n);
+  start('study','Study: '+(keys.length===D.length?'all domains':keys.map(dn).join(', ')),ids);
+}
+function show(v){
+  ['home','quiz','results','history'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(v==='home')renderHome(); if(v==='history')renderHist();
+  window.scrollTo({top:0});
+}
+function renderHist(){
+  const a=attempts.slice().sort((x,y)=>y.t-x.t);
+  $('#hist').innerHTML=a.length?`<table class="stack hist"><thead><tr><th>Date</th><th>Session</th><th>Score</th><th>Percent</th><th></th></tr></thead><tbody>
+    ${a.map(x=>{const p=Math.round(x.correct/x.n*100);return `<tr><td>${new Date(x.t).toLocaleDateString()}</td><td>${esc(x.title)}</td><td>${x.correct}/${x.n}</td><td class="k-${band(p)}"><b>${p}%</b></td><td><button data-h="${esc(x.id)}">Open</button></td></tr>`}).join('')}
+    </tbody></table>`:'<p class="note">No sessions yet. Start with the pre-test on the dashboard.</p>';
+  $('#sync-note').textContent=db&&uid?'Your history is saved to your account and follows you across devices.':'Your history is saved in this browser.';
+}
+
+/* ---------- exam options ---------- */
+const kinds=[
+  {v:'bp50',t:'50-question mixed (56 min)',n:50},
+  {v:'bp110',t:'110-question mixed (122 min)',n:110},
+  {v:'all',t:`Every question in the bank, ${QB.length} (${Math.round(QB.length*PACE/60)} min)`,n:QB.length},
+  ...D.map(d=>{const n=QB.filter(q=>q.d===d.k).length;return {v:'d:'+d.k,t:`${d.n} only, ${n} (${Math.round(n*PACE/60)} min)`,n,d:d.k}})
+];
+$('#exam-kind').innerHTML=kinds.map(k=>`<option value="${k.v}">${esc(k.t)}</option>`).join('');
+$('#bank-note').textContent=`The bank has ${QB.length} questions so far, so a full 135-question exam is not possible yet. Exams are drawn by blueprint weight.`;
+$('#study-doms').innerHTML=D.map(d=>`<label class="chip"><input type="checkbox" value="${d.k}" checked> ${esc(d.n)}</label>`).join('');
+
+/* ---------- events ---------- */
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(S&&!$('#v-quiz').classList.contains('hide')){pause()} show(b.dataset.v)};
+function pause(){if(S){S.used=elapsed();S.t0=0;save();clearInterval(timerId)}}
+$('#go-pre').onclick=()=>start('pre','Diagnostic pre-test',shuffle(D.flatMap(d=>pick(QB.filter(q=>q.d===d.k).map(q=>q.id),PRE[d.k]))));
+$('#go-study').onclick=()=>{const ks=[...document.querySelectorAll('#study-doms input:checked')].map(i=>i.value);if(!ks.length)return;startStudy(ks,+$('#study-n').value)};
+$('#go-weak').onclick=()=>startStudy(weakDomains(),20);
+$('#go-missed').onclick=()=>{const {last}=qStats();start('study','Missed questions',shuffle(Object.keys(last).filter(id=>!last[id])))};
+$('#go-exam').onclick=()=>{const k=kinds.find(x=>x.v===$('#exam-kind').value);
+  const ids=k.d?shuffle(QB.filter(q=>q.d===k.d).map(q=>q.id)):k.v==='all'?shuffle(QB.map(q=>q.id)):blueprint(k.n,QB);
+  start('exam','Timed exam: '+k.t.replace(/ \(.*\)$/,''),ids,{timed:true})};
+$('#q-opts').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)choose(+b.dataset.o)};
+$('#q-prev').onclick=()=>go(S.cur-1);
+$('#q-next').onclick=()=>go(S.cur+1);
+$('#q-submit').onclick=askSubmit;
+$('#q-flag').onclick=()=>{const id=S.ids[S.cur];S.flags=S.flags.includes(id)?S.flags.filter(x=>x!==id):[...S.flags,id];save();renderQ()};
+$('#q-grid').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#q-quit').onclick=()=>{pause();show('home')};
+$('#dlg-no').onclick=()=>$('#dlg').close();
+$('#dlg-yes').onclick=()=>{$('#dlg').close();finish()};
+$('#hist').onclick=e=>{const b=e.target.closest('button[data-h]');if(!b)return;const a=attempts.find(x=>x.id===b.dataset.h);if(a)showResults(a,true)};
+document.addEventListener('keydown',e=>{
+  if($('#v-quiz').classList.contains('hide')||$('#dlg').open||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase(), m={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3};
+  if(k in m){const oi=S.ord[S.ids[S.cur]][m[k]];choose(oi)}
+  else if(e.key==='ArrowRight'||e.key==='Enter'&&S.feedback){go(S.cur+1)}
+  else if(e.key==='ArrowLeft'){go(S.cur-1)}
+  else if(k==='f'&&!S.feedback){$('#q-flag').click()}
+});
+// resume an unfinished session
+function resumeBanner(){
+  if(!S)return;
+  const box=document.createElement('div');box.className='mode lead';box.style.marginBottom='24px';
+  box.innerHTML=`<h3>Unfinished session</h3><p></p><div class="row"><button class="pri">Resume</button><button>Discard</button></div>`;
+  box.querySelector('p').textContent=`${S.title}: ${Object.keys(S.ans).length} of ${S.ids.length} answered.`;
+  const [r,x]=box.querySelectorAll('button');
+  r.onclick=()=>{box.remove();S.t0=Date.now();save();show('quiz');renderQ();tick()};
+  x.onclick=()=>{box.remove();S=null;LS.set('ccpc.session',null)};
+  $('#v-home').prepend(box);
+}
+if(S){S.used=elapsed();S.t0=0;save()}
+show('home'); resumeBanner();
+
+/* ---------- account sync (optional) ---------- */
+async function sync(at){
+  if(!db||!uid)return;
+  try{await db.doc('data/users/'+uid+'/'+at.id).set(at)}catch(e){}
+}
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const user=await claude.use('user'); db=await claude.use('db');
+    if(!user||!db)return;
+    uid=await user.id(); if(!uid)return;
+    const snap=await db.collection('data/users/'+uid).get();
+    const have=new Set(attempts.map(a=>a.id)); let added=0;
+    snap.docs.forEach(d=>{const a=d.data();if(a&&a.id&&!have.has(a.id)){attempts.push(JSON.parse(JSON.stringify(a)));added++}});
+    const remote=new Set(snap.docs.map(d=>d.id));
+    for(const a of attempts){if(!remote.has(a.id))await sync(a)}
+    LS.set('ccpc.attempts',attempts);
+    if(added&&!$('#v-home').classList.contains('hide'))renderHome();
+    if(!$('#v-history').classList.contains('hide'))renderHist();
+  }catch(e){db=null}
+})();
+}
+</script>
+<p class="kitfoot">Unofficial study aid. Not affiliated with or endorsed by IBSC. Content may contain errors: verify every drug dose and clinical target against your local protocols and current references. Your progress is stored only on this device. <a href="index.html#about" style="color:inherit">About</a></p>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
